@@ -8,8 +8,20 @@ Function Profile() {
     & 'C:\Program Files\Notepad++\notepad++.exe' $PROFILE.CurrentUserAllHosts
 }
 
+Function Update() {
+    uv self update
+    uv python upgrade
+
+    rustup update
+    cargo-install-update install-update --all
+}
+
 Function Touch($filepath) {
     New-Item -ItemType File $filepath
+}
+
+Function Disp($index = 1) {
+    nircmdc setprimarydisplay $index
 }
 
 Function C($key, $subdir = '') {
