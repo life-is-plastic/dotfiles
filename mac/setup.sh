@@ -1,3 +1,15 @@
+# Manually install:
+#   MacPorts
+#   Rust
+
+sudo port install \
+	age \
+	claude-code \
+	go \
+	jujutsu \
+	uv
+
+
 # Delete an override with:
 #   defaults delete <section> <setting>
 # For example:
