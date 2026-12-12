@@ -5,6 +5,7 @@
 sudo port install \
 	age \
 	claude-code \
+	coreutils \
 	go \
 	jujutsu \
 	uv
