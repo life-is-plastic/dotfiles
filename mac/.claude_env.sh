@@ -1,9 +1,0 @@
-# https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/
-ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
-ANTHROPIC_MODEL=deepseek-flash
-ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-flash
-ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-flash
-ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash
-CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash
-CLAUDE_CODE_EFFORT_LEVEL=max
-CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432

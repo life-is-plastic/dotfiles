@@ -2,24 +2,8 @@
   "env": {
     "DISABLE_AUTOUPDATER": "1"
   },
-  "permissions": {
-    "deny": [
-      "Read(~/.ssh/**)",
-      "Read(~/.claude_api_key.sh)"
-    ]
-  },
-  "sandbox": {
-    "enabled": true,
-    "autoAllowBashIfSandboxed": true,
-    "allowUnsandboxedCommands": false,
-    "filesystem": {
-      "denyRead": [
-        "~/.ssh/**",
-        "~/.claude_api_key.sh"
-      ]
-    }
-  },
   "model": "haiku",
+  "skipDangerousModePermissionPrompt": true,
   "tui": "fullscreen",
   "theme": "auto"
 }

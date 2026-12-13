@@ -1,21 +1,37 @@
-alias reload='. ~/.zshrc'
-alias profile='vim ~/.zshrc'
+alias reload='exec zsh'
+alias profile='vim ~/.zprofile'
 alias aliases='vim ~/.zsh_aliases'
-alias ls='gls -Fl --group-directories-first --color=auto'
+alias zshrc='vim ~/.zshrc'
 
+alias ls='gls -Fla --group-directories-first --color=auto'
 alias p='uv run python3'
+
+alias agent='sudo -iu agent'
+alias claude='\
+	VISUAL=vim \
+	ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic \
+	ANTHROPIC_MODEL=deepseek-flash \
+	ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-flash \
+	ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-flash \
+	ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash \
+	CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash \
+	CLAUDE_CODE_EFFORT_LEVEL=max \
+	CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432 \
+	claude \
+	--dangerously-skip-permissions \
+'
 
 mac_update() {
 	sudo port selfupdate
 	sudo port upgrade outdated
+	mac_clean
+	mac_clean
+	mac_clean
 
 	uv python upgrade
-	$(go env GOBIN)/gup update
-
+	gup update  # Golang
 	rustup update
 	cargo-install-update install-update --all
-
-	mac_clean
 }
 
 mac_clean() {
@@ -28,19 +44,9 @@ c() {
 	local subdir=${2}
 	case $directory in
 		dev)
-			cd ~/dev/$subdir
+			cd /Users/Shared/dev/$subdir
 			;;
 		*)
 			;;
 	esac
-}
-
-claude() {
-	(
-		set -a
-		. ~/.claude_env.sh
-		. ~/.claude_api_key.sh
-		set +a
-		exec command claude "$@"
-	)
 }

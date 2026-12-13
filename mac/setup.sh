@@ -1,3 +1,6 @@
+sudo launchctl config user umask 077
+
+
 # Manually install:
 #   MacPorts
 #   Rust
@@ -9,6 +12,17 @@ sudo port install \
 	go \
 	jujutsu \
 	uv
+
+uv python install
+
+go install github.com/go-delve/delve/cmd/dlv@latest
+go install github.com/nao1215/gup@latest
+go install golang.org/x/tools/gopls@latest
+go install mvdan.cc/gofumpt@latest
+
+cargo install \
+	cargo-edit \
+	cargo-update
 
 
 # Delete an override with:
